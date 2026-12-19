@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunker RP Türkiye — Staff Cezalar</title>
+<meta name="description" content="Bunker RP Türkiye staff yetki ve kuralları. Yetkiler, sorumluluklar, cezalar ve ticket prosedürleri.">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#191919; --card:#212121; --card2:#282828; --line:#2e2e2e; --line2:#3a3a3a;
+    --text:#ededed; --muted:#8c8c8c; --accent:#8fb4a8;
+    --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(25,25,25,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+  .flag{width:20px;height:14px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;transition:background .15s}
+  .btn:hover{background:#313131}
+
+  .layout{display:grid;grid-template-columns:230px 1fr;gap:40px;max-width:1160px;margin:0 auto;padding:32px 24px 72px}
+
+  nav.toc{position:sticky;top:76px;align-self:start}
+  .toc h4{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .toc a{display:flex;align-items:center;padding:9px 12px;margin-bottom:2px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+  .toc a:hover{background:var(--card);color:var(--text)}
+  .toc a.active{background:var(--card2);color:var(--text)}
+  .pill{display:none}
+
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;margin-bottom:20px}
+  .eyebrow{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+  .hero h1{margin:8px 0 10px;font-size:clamp(24px,3.5vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .hero p{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:13px;color:var(--text);background:var(--card2);border-radius:999px;padding:5px 12px}
+
+  .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:32px}
+  .search input{flex:1;border:0;outline:none;font:inherit;font-size:15px;background:transparent;color:var(--text)}
+  .search input::placeholder{color:var(--muted)}
+  .search kbd{font:inherit;font-size:12px;color:var(--muted);background:var(--card2);border-radius:6px;padding:1px 7px}
+
+  section.sec{margin-bottom:44px;scroll-margin-top:90px}
+  .sec h2{margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .sec-desc{margin:0 0 18px;color:var(--muted);font-size:14px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  .card-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .tag{font-size:12px;font-weight:600;color:var(--c,var(--muted));background:var(--card2);border-radius:999px;padding:3px 10px}
+  .card h3{margin:0;font-size:16px;font-weight:600}
+  .card p{margin:0;font-size:14px;color:#c9c9c9;max-width:70ch}
+  .none{color:var(--muted);padding:24px 0;font-size:14px}
+
+  .c-red{--c:#d18a84}
+  .c-dark{--c:#a3a3a3}
+  .c-blue{--c:#8fb0cf}
+  .c-green{--c:#8fb4a8}
+  .c-amber{--c:#d8b679}
+  .c-purple{--c:#b19fcb}
+
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  .tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;line-height:1.8}
+  .tbl tr:first-child td{border-top:0}
+  .tbl td.first{font-weight:600;width:36%}
+  .tbl tr.severe td{background:rgba(209,138,132,.06)}
+  .tbl tr.severe td.first{color:#e3aaa5}
+
+  .b{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:2px 10px;margin:2px 3px 2px 0;white-space:nowrap;background:var(--card2);color:var(--text)}
+  .b-notify{color:#b0b0b0}
+  .b-warn{background:rgba(216,182,121,.12);color:#d8b679}
+  .b-kick{background:rgba(143,176,207,.12);color:#8fb0cf}
+  .b-ban{background:rgba(209,138,132,.14);color:#e3aaa5}
+
+  footer{margin-top:56px;color:var(--muted);font-size:12px;text-align:center}
+
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:20px;padding:20px 16px 60px}
+    nav.toc{position:static}
+    .toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+    .toc h4{display:none}
+    .toc a{white-space:nowrap;margin:0}
+    .topbar{padding:10px 16px}
+  }
+  @media print{
+    .topbar .btn,nav.toc,.search,footer{display:none!important}
+    .layout{grid-template-columns:1fr;padding:0}
+    body{background:#fff;color:#000}
+    .card,.hero{break-inside:avoid}
+  }
+
+  /* ferah düzen */
+  .layout{gap:64px;padding:56px 32px 110px}
+  .topbar{padding:18px 32px}
+  .toc a{padding:11px 14px;margin-bottom:8px}
+  .toc h4{margin-bottom:20px}
+  .hero{padding:40px 40px;margin-bottom:40px}
+  .hero p{line-height:1.8}
+  .chips{margin-top:24px;gap:10px}
+  .search{padding:14px 20px;margin-bottom:48px}
+  section.sec{margin-bottom:72px}
+  .sec h2{margin-bottom:10px}
+  .sec-desc{margin-bottom:32px;line-height:1.7}
+  .card{padding:24px 28px;margin-bottom:18px;line-height:1.75}
+  .card-head{margin-bottom:12px}
+  .card p{line-height:1.8}
+  .tbl th{padding:18px 22px}
+  .tbl td{padding:20px 22px;line-height:1.9}
+  .tbl-wrap{margin-bottom:18px}
+  .b{margin:4px 6px 4px 0;padding:3px 12px}
+  footer{margin-top:80px}
+  @media (max-width:860px){
+    .layout{padding:28px 20px 80px;gap:28px}
+    .hero{padding:28px 24px}
+    .card{padding:20px 20px}
+  }
+
+  /* sağ üst hazırlayan */
+  .top-right{display:flex;align-items:center;gap:20px}
+  .credits{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--muted);line-height:1.5}
+  .credits-title{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .credits b{font-weight:600;color:var(--text)}
+  @media (max-width:860px){ .credits{display:none} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="12.5" cy="10" r="5" fill="#fff"/><circle cx="14" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="19.6,10 16.6,11.1 18.5,8.5 18.5,11.5 16.6,8.9"/></svg>
+    Bunker RP Türkiye
+  </div>
+  <div class="top-right">
+    <div class="credits">
+      <span class="credits-title">Hazırlayan</span>
+      <span><b>Staff Manager</b> Forza</span>
+      <span><b>Staff Manager Asistanı</b> Temmie</span>
+      <span><b>State Admin</b> Ato</span>
+    </div>
+    <button class="btn" id="pdfBtn" type="button">⬇ PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="İçindekiler">
+    <h4>İçindekiler</h4>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="12.5" cy="10" r="5" fill="#fff"/><circle cx="14" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="19.6,10 16.6,11.1 18.5,8.5 18.5,11.5 16.6,8.9"/></svg>Resmi Yönetmelik</div>
+      <h1>Bunker RP Türkiye — Staff Cezalar Rehberi</h1>
+      <p>Bu sayfa yalnızca staff ekibi içindir. Sık ihlaller ve uygulanacak yaptırımlar burada yer alır.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="Kural veya konu ara... (Örn: yetki, ceza, ticket)" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+
+    <div id="content"></div>
+
+    <footer>Bunker RP Türkiye Staff Ekibi</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* =========================================================
+     KURALLAR BURADA. Bölüm ya da kural eklemek için bu listeyi
+     düzenle. Renkler: red, dark, blue, green, amber
+     ========================================================= */
+  var SECTIONS = [
+    {
+      id: "temel-esaslar",
+      label: "Giriş",
+      title: "Temel Staff Kuralları",
+      desc: "Staff olarak uyman gereken temel ilkeler ve genel çerçeve.",
+      rules: [
+        { tag: "Gizlilik", color: "red", title: "Staff gizliliği", body: "Yetkili olduğunu belli etmek, normal oyuncuların yanında yetkini kullanmak, yetkinle aktif rollere katılmak veya etki etmeye çalışmak tamamen yasaktır. Yaşanan olayın durumuna göre ihraç veya uyarı verilir." },
+        { tag: "Reklam", color: "amber", title: "Yetkisini reklam olarak kullanmak", body: "Yetkiliyken aktif bir rol içinde değilken staff interview ve benzeri durumlarda çetenin tagını kullanmak, reklamını yapmak tamamen yasaktır. Durumun ciddiyetine göre ihraç veya uyarı verilir." },
+        { tag: "Dolandırıcılık", color: "purple", title: "Yetkililerin normal oyuncuları dolandırması", body: "Yetkililer, normal oyuncuları rol gereği olsa bile dolandıramaz, kandıramaz ve yanlış bilgi veremez. Cezası ağır uyarıdır." },
+        { tag: "Prosedür", color: "blue", title: "Oyun ve Discord sunucusu dışında staff davranışı göstermek", body: "Ticketları ve yetkililik gerektiren sorunları DM üzerinden çözmek, DM'de yetkiliymiş gibi davranmak yasaktır. Tüm sorunlar oyun içinde veya oyunun Discord sunucusunda çözülmelidir. Aksi halde ağır uyarı verilir." },
+        { tag: "Ban Kuralı", color: "dark", title: "Discord ve oyun banı", body: "Discord sunucusunda kural ihlali yaptığı için banlanan oyuncu oyundan da banlanır. Oyundan banlanan oyuncu ise Discord sunucusundan banlanmaz." },
+        { tag: "Yeni Oyuncu", color: "blue", title: "Yeni başlayan oyuncular", body: "Yeni başlayan oyunculara doğrudan ban verilmez. Önce kuralın açıklaması yapılır ve sözlü uyarı verilir. Aynı hata tekrarlanırsa ceza kademesi uygulanır." },
+        { tag: "Ticket Sahipliği", color: "blue", title: "Başkasının aldığı ticketı habersiz kapatmak", body: "Bir yetkilinin üstlendiği ticket, o yetkiliye haber verilmeden kapatılamaz. İlk ihlalde uyarı verilir, tekrarında ihraç uygulanır." },
+        { tag: "Tarafsızlık", color: "purple", title: "Önyargılı davranış", body: "Yakın arkadaşının ya da sevmediği bir oyuncunun ticketına farklı muamele yapmak yasaktır. İlk ihlalde uyarı verilir, tekrarında rank düşürme uygulanır." },
+        { tag: "Gizlilik", color: "red", title: "Kişisel bilgi kullanımı", body: "Oyuncuların kişisel bilgilerini ceza, tehdit ya da oyun dışı amaçlarla kullanmak yasaktır. Bu ihlal doğrudan stafflıktan ihraç ve kalıcı yasaklama ile cezalandırılır." },
+        { tag: "Gizlilik", color: "red", title: "Gizli bilgi paylaşımı", body: "Staff kanallarındaki konuşmaları, kararları ve yetki detaylarını oyunculara ya da dış kişilere aktarmak yasaktır. İhlalde stafflıktan ihraç uygulanır." },
+        { tag: "Adalet", color: "amber", title: "Kanıtsız ceza", body: "Yeterli kanıt ve gerekçe olmadan ceza vermek yasaktır. Verilen ceza iptal edilir ve yetkili uyarılır, tekrarında rank düşürme uygulanır." },
+        { tag: "Dürüstlük", color: "dark", title: "Menfaat karşılığı işlem", body: "Para, eşya ya da iyilik karşılığında ceza kaldırmak ya da ticketa öncelik vermek yasaktır. Bu ihlal doğrudan stafflıktan ihraç ve kalıcı yasaklama ile cezalandırılır." },
+        { tag: "Saygı", color: "green", title: "Oyunculara saygılı olmak", body: "Staff üyeleri oyunculara, rol içinde de rol dışında da hakaret, küfür, aşağılama veya ayrımcılık yapamaz. Şikayetler sakin ve kurallara uygun şekilde ele alınır. İhlalde uyarı verilir, tekrarında yetki alınabilir." }
+      ]
+    },
+    {
+      id: "cezalar",
+      label: "Bölüm 1",
+      title: "Cezalar ve Yaptırımlar",
+      desc: "Sık karşılaşılan ihlaller ve bunlara uygulanacak yaptırımlar.",
+      rules: [],
+      table: {
+        headers: ["İhlal ve hata tanımı", "Uygulanacak yaptırım ve ceza dizilimi"],
+        rows: [
+          { cells: ["Sebepsiz saldırı ve öldürme (Freekill / RDM)", "<span class=\"b b-notify\">1. ihlal: Sözlü uyarı</span> → <span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-ban\">6 saat yasaklama</span> → <span class=\"b b-ban\">2. ihlal: 12 saat yasaklama</span> → <span class=\"b b-ban\">3. ihlal: 1 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: önceki sürenin 2 katı</span>"] },
+          { severe: true, cells: ["Toplu hatalı rol ve sabotaj (Mass FRP / Troll RP)", "<span class=\"b b-warn\">İlk ihlal: Uyarı</span> → <span class=\"b b-ban\">Sonrası: 1 gün yasaklama</span> → <span class=\"b b-ban\">3 gün yasaklama</span> → <span class=\"b b-ban\">1 hafta yasaklama</span> → <span class=\"b b-ban\">14 gün yasaklama</span>"] },
+          { cells: ["Sahneden kaçma (Combat Logging)", "<span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-ban\">3 saat yasaklama</span> → <span class=\"b b-ban\">6 saat yasaklama</span> → <span class=\"b b-ban\">12 saat yasaklama</span> → <span class=\"b b-ban\">1 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: önceki sürenin 2 katı</span>"] },
+          { cells: ["Oyuncuya hakaret ve saygısızlık", "<span class=\"b b-notify\">Bildirim</span> → <span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-kick\">Sunucudan atma</span> → <span class=\"b b-ban\">12 saatlik yasaklama</span> → <span class=\"b b-ban\">Sonrası her ihlal: önceki sürenin 2 katı</span>"] },
+          { severe: true, cells: ["Staff yetkisini kötüye kullanmak", "<span class=\"b b-warn\">1. ihlal: Ağır rank düşürme</span> → <span class=\"b b-ban\">2. ihlal: Stafflıktan kalıcı çıkarma</span>"] },
+          { cells: ["Reklam (yetkiyi reklam olarak kullanmak)", "<span class=\"b b-warn\">1. ihlal: Rank düşürme</span> → <span class=\"b b-ban\">2. ihlal: Stafflıktan ihraç</span>"] },
+          { cells: ["Ses kirliliği (Earrape / Soundboard)", "<span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-kick\">Sunucudan atma</span> → <span class=\"b b-ban\">3. ihlal: 12 saat yasaklama</span> → <span class=\"b b-ban\">4. ihlal: 1 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: önceki sürenin 2 katı</span>"] },
+          { cells: ["Ailevi değerlere küfür (ADK)", "<span class=\"b b-ban\">1. ihlal: 1 gün yasaklama</span> → <span class=\"b b-ban\">2. ihlal: 3 gün yasaklama</span> → <span class=\"b b-ban\">3. ihlal: 7 gün yasaklama</span> → <span class=\"b b-ban\">4. ihlal: 14 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: kalıcı yasaklama</span>"] },
+          { severe: true, cells: ["Dini değerlere küfür (DDK)", "<span class=\"b b-ban\">Doğrudan kalıcı yasaklama</span>"] },
+          { severe: true, cells: ["Milli değerlere küfür (MDK)", "<span class=\"b b-ban\">Doğrudan kalıcı yasaklama</span>"] },
+          { severe: true, cells: ["Irkçılık / Cinsiyetçilik / Homofobi", "<span class=\"b b-ban\">1. ihlal: 3 gün yasaklama</span> → <span class=\"b b-ban\">2. ihlal: 7 gün yasaklama</span> → <span class=\"b b-ban\">3. ihlal: 14 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: kalıcı yasaklama</span>"] },
+          { cells: ["Kolluk kışkırtma (Cop Bait)", "<span class=\"b b-notify\">Bildirim</span> → <span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-ban\">6 saat yasaklama</span> → <span class=\"b b-ban\">12 saat yasaklama</span> → <span class=\"b b-ban\">1 gün yasaklama</span> → <span class=\"b b-ban\">3 gün yasaklama</span>"] },
+          { cells: ["Oyun buglarını çıkar olarak kullanmak", "<span class=\"b b-ban\">1. ihlal: 3 gün yasaklama</span> → <span class=\"b b-ban\">2. ihlal: 7 gün yasaklama</span> → <span class=\"b b-ban\">3. ihlal: 14 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: kalıcı yasaklama</span>"] },
+          { severe: true, cells: ["Doxx (özel bilgileri sızdırma)", "<span class=\"b b-ban\">Doğrudan kalıcı yasaklama</span>"] },
+          { cells: ["Tehdit", "<span class=\"b b-ban\">1. ihlal: 3 gün yasaklama</span> → <span class=\"b b-ban\">2. ihlal: 7 gün yasaklama</span> → <span class=\"b b-ban\">3. ihlal: 14 gün yasaklama</span>"] },
+          { severe: true, cells: ["Exploiting / Scripting", "<span class=\"b b-ban\">Doğrudan kalıcı yasaklama</span>"] },
+          { cells: ["Abartılı flört RP", "<span class=\"b b-warn\">Uyarı</span> → <span class=\"b b-ban\">1 gün yasaklama</span> → <span class=\"b b-ban\">3 gün yasaklama</span> → <span class=\"b b-ban\">7 gün yasaklama</span>"] },
+          { severe: true, cells: ["Robux ile eşya / para satışı (Cross-Trading)", "<span class=\"b b-ban\">İlk sefer: 7 gün yasaklama</span> → <span class=\"b b-ban\">Tekrarı: kalıcı yasaklama</span>"] },
+          { cells: ["ERP Tip A: Sözlü taciz", "<span class=\"b b-ban\">1. ihlal: 3 gün yasaklama</span> → <span class=\"b b-ban\">2. ihlal: 7 gün yasaklama</span> → <span class=\"b b-ban\">3. ihlal: 14 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: kalıcı yasaklama</span>"] },
+          { cells: ["ERP Tip B: Diğer kişinin rızasının olmaması", "<span class=\"b b-ban\">14 gün yasaklama</span> → <span class=\"b b-ban\">Sonrası: kalıcı yasaklama</span>"] },
+          { cells: ["ERP Tip C: İki kişinin de rızasının olması", "<span class=\"b b-ban\">Kalıcı yasaklama</span>"] },
+          { severe: true, cells: ["Yetkili taklidi (Staff impersonation)", "<span class=\"b b-ban\">Abartı değilse 7 gün yasaklama</span> → <span class=\"b b-ban\">Abartıysa kalıcı yasaklama</span>"] }
+        ]
+      }
+    },
+    {
+      id: "ticket-kurallari",
+      title: "Ticket Kuralları",
+      desc: "Ticket açma, kanıt ve kapatma kuralları.",
+      rules: [
+        { tag: "Destek Protokolü", color: "blue", title: "Ticket açma ve kanıt şartı", body: "Oyun içi ihlaller Discord destek kanallarından ticket ile bildirilir. Bildirimde Medal.tv bağlantısı veya ekran kaydı zorunludur. Olayın öncesini göstermeyen kırpılmış kayıtlar kabul edilmez. Ticketlarda dürüst ve saygılı olmak esastır." },
+        { tag: "20 Dakika Kuralı", color: "red", title: "Ticket devralma ve işlem süresi", body: "Bir yetkili ticketı üstlendikten sonra 20 dakika boyunca ilgilenmez ya da işlem yapmazsa, diğer yetkililer ticketı devralabilir. Ticketın sahipsiz kalması önlenir." },
+        { tag: "Saygı", color: "green", title: "Karşılıklı saygı ve ticket kapatma", body: "Staff üyesine küfreden, hakaret etmeye devam eden ya da konuşmayı uzatan oyuncunun ticketı uyarı verilerek kapatılabilir. Staff üyesi karşısındakinin saygısız tavrını ticket dışına taşımaz." },
+        { tag: "Takım Çalışması", color: "green", title: "Ticket kotası ve ticket devri", body: "Ticket kotasını dolduran yetkililer, kotasını dolduramayan yetkililere ticket bırakabilir. Bu ekip içi takım çalışmasını destekler ve ticketların sahipsiz kalmasını önler." },
+        { tag: "Yasak Kaldırma", color: "blue", title: "Yasak kaldırma talepleri", body: "Yasak kaldırma ticketlarında, karşı tarafın neden banlandığına dair kanıt gösterilmesi zorunlu değildir. Yasak kaldırma talebi, banın gerekçesine göre değerlendirilir." }
+      ]
+    }
+  ];
+
+  var toc = document.getElementById("toc");
+  var content = document.getElementById("content");
+  var chips = document.getElementById("chips");
+  var q = document.getElementById("q");
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+
+  SECTIONS.forEach(function(s){
+    chips.appendChild(el("span","chip",s.title));
+    var a = el("a", null, null);
+    a.href = "#" + s.id;
+    a.dataset.id = s.id;
+    a.appendChild(document.createTextNode(s.title));
+    toc.appendChild(a);
+  });
+
+  function buildTable(t, f){
+    var wrap = el("div","tbl-wrap");
+    var table = el("table","tbl");
+    var thead = el("thead");
+    var hr = el("tr");
+    t.headers.forEach(function(h){ hr.appendChild(el("th",null,h)); });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tb = el("tbody");
+    t.rows.forEach(function(r){
+      var plain = r.cells.join(" ").replace(/<[^>]+>/g," ").toLowerCase();
+      if(f && plain.indexOf(f) === -1) return;
+      var tr = el("tr", r.severe ? "severe" : null);
+      r.cells.forEach(function(c, i){
+        var td = el("td", i === 0 ? "first" : null);
+        td.innerHTML = c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function render(filter){
+    content.innerHTML = "";
+    var f = (filter || "").trim().toLowerCase();
+    var shown = 0;
+
+    SECTIONS.forEach(function(s){
+      var rules = s.rules.filter(function(r){
+        if(!f) return true;
+        return (r.title + " " + r.body + " " + r.tag + " " + s.title).toLowerCase().indexOf(f) !== -1;
+      });
+      if(!rules.length && !s.table) return;
+      shown += rules.length;
+
+      var sec = el("section","sec");
+      sec.id = s.id;
+      sec.appendChild(el("h2",null,s.title));
+      sec.appendChild(el("p","sec-desc",s.desc));
+      if(s.table) sec.appendChild(buildTable(s.table, f));
+
+      rules.forEach(function(r){
+        var card = el("div","card c-" + r.color);
+        var head = el("div","card-head");
+        head.appendChild(el("span","tag",r.tag));
+        head.appendChild(el("h3",null,r.title));
+        card.appendChild(head);
+        card.appendChild(el("p",null,r.body));
+        sec.appendChild(card);
+      });
+      content.appendChild(sec);
+    });
+
+    if(!shown) content.appendChild(el("div","none","Aramana uyan kural bulunamadı."));
+  }
+
+  q.addEventListener("input", function(){ render(q.value); });
+
+  document.addEventListener("keydown", function(e){
+    var tag = document.activeElement && document.activeElement.tagName;
+    if(e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA"){
+      e.preventDefault(); q.focus();
+    }
+  });
+
+  document.getElementById("pdfBtn").addEventListener("click", function(){ window.print(); });
+
+  var links = toc.querySelectorAll("a");
+  function onScroll(){
+    var current = SECTIONS[0].id;
+    SECTIONS.forEach(function(s){
+      var node = document.getElementById(s.id);
+      if(node && node.getBoundingClientRect().top < 140) current = s.id;
+    });
+    links.forEach(function(a){ a.classList.toggle("active", a.dataset.id === current); });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  render("");
+  onScroll();
+})();
+</script>
+</body>
+</html>
